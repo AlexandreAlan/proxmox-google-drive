@@ -1,0 +1,7 @@
+[Unit]
+Description=Copia semanal, domingo de madrugada
+[Timer]
+OnCalendar=Sun *-*-* 04:30
+Persistent=true
+[Install]
+WantedBy=timers.target

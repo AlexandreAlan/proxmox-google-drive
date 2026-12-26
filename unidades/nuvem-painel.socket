@@ -1,0 +1,9 @@
+[Unit]
+Description=Entrada da tela da nuvem. O programa so liga quando alguem abre a pagina
+[Socket]
+ListenStream=/run/nuvem-painel.sock
+SocketUser=www-data
+SocketGroup=root
+SocketMode=0600
+[Install]
+WantedBy=sockets.target

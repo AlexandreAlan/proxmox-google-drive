@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+rclone.conf
+ajustes
+usuarios
+kit-nuvem-*.txt

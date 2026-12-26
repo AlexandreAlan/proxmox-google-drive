@@ -1,0 +1,19 @@
+[Unit]
+Description=Tela da nuvem. Desliga sozinha depois de 5 minutos sem uso
+[Service]
+ExecStart=/usr/bin/python3 -I /usr/local/lib/srvhome-nuvem/painel.py
+Environment=MALLOC_ARENA_MAX=1 MALLOC_MMAP_THRESHOLD_=1048576
+TimeoutStopSec=10
+MemoryMax=200M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/etc/srvhome-nuvem /var/lib/srvhome-nuvem
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes

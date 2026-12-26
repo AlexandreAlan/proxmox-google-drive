@@ -1,0 +1,7 @@
+[Unit]
+Description=Copia do dia, depois do backup das 21:00
+[Timer]
+OnCalendar=*-*-* 22:00
+Persistent=true
+[Install]
+WantedBy=timers.target

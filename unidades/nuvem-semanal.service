@@ -1,0 +1,10 @@
+[Unit]
+Description=Copia semanal das VMs pro Google Drive
+After=network-online.target
+ConditionPathExists=/etc/srvhome-nuvem/rclone.conf
+[Service]
+Type=oneshot
+Environment=NUVEM_QUEM=automatico
+ExecStart=/usr/local/sbin/nuvem semanal
+Nice=10
+IOSchedulingClass=idle

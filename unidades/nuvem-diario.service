@@ -1,0 +1,10 @@
+[Unit]
+Description=Copia do dia pro Google Drive (bancos e configuracoes)
+After=network-online.target
+ConditionPathExists=/etc/srvhome-nuvem/rclone.conf
+[Service]
+Type=oneshot
+Environment=NUVEM_QUEM=automatico
+ExecStart=/usr/local/sbin/nuvem diario
+Nice=10
+IOSchedulingClass=idle

@@ -1,0 +1,10 @@
+#!/bin/bash
+# Complemento: copias do PostgreSQL feitas dentro de uma VM, lidas do backup dela no PBS.
+# Troque os 3 valores, copie pra /etc/srvhome-nuvem/complementos/ e de permissao de execucao.
+STORAGE=pbs; VM=107; CAMINHO=/drive-scsi0.img.fidx/part/1/var/backups/postgres
+set -euo pipefail; . /usr/local/lib/srvhome-nuvem/ler-do-pbs.sh
+T=$(mktemp -d /var/lib/vz/nuvem.XXXXXX); trap 'rm -rf "$T"' EXIT
+ler_do_pbs "$STORAGE" "$VM" "$CAMINHO" "$T"
+find "$T" -type f -mmin +1560 -delete      # so as do ultimo dia
+[ -n "$(find "$T" -type f)" ] || { echo "sem copia recente dos bancos"; exit 1; }
+tar -C "$T" -cf "$1/bancos-$VM.tar" .

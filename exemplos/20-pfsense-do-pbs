@@ -1,0 +1,9 @@
+#!/bin/bash
+# Complemento: config.xml de um pfSense em VM, lido do backup dela no PBS.
+# O caminho precisa ser de um arquivo ou pasta que exista dentro do backup.
+STORAGE=pbs; VM=105; CAMINHO=/drive-virtio0.img.fidx/zpool/pfSense/cf/conf
+set -euo pipefail; . /usr/local/lib/srvhome-nuvem/ler-do-pbs.sh
+T=$(mktemp -d /var/lib/vz/nuvem.XXXXXX); trap 'rm -rf "$T"' EXIT
+ler_do_pbs "$STORAGE" "$VM" "$CAMINHO" "$T"
+X=$(find "$T" -name config.xml | head -1); grep -q '</pfsense>' "$X" || { echo "configuracao do pfSense ruim"; exit 1; }
+cp "$X" "$1/pfsense-config.xml"

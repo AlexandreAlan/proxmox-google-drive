@@ -1,0 +1,16 @@
+[Unit]
+Description=Google Drive criptografado em /mnt/nuvem (storage google-drive do Proxmox)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/srvhome-nuvem/rclone.conf
+[Service]
+Type=notify
+Environment=NUVEM_CONF=/etc/srvhome-nuvem/rclone.conf
+ExecStartPre=/bin/mkdir -p /mnt/nuvem
+ExecStart=/usr/bin/rclone mount nuvem: /mnt/nuvem --config ${NUVEM_CONF} --vfs-cache-mode writes --vfs-cache-max-size 20G --cache-dir /var/cache/srvhome-nuvem --dir-cache-time 5m --buffer-size 8M --contimeout 5s --timeout 20s --retries 1 --low-level-retries 1 --umask 077 --log-level NOTICE
+ExecStop=/bin/fusermount3 -uz /mnt/nuvem
+Restart=on-failure
+RestartSec=60
+MemoryMax=400M
+[Install]
+WantedBy=multi-user.target
