@@ -10,7 +10,7 @@ Uma tela simples pra mandar as cópias do teu Proxmox VE pro teu próprio Google
 - **Criptografado antes de sair de casa.** O Google só vê nomes e conteúdo embaralhados.
 - **Conferido.** Cada arquivo é comparado depois de chegar no Google.
 - **Restaura sem risco.** Volta sempre como máquina nova e desligada, nunca por cima da original.
-- **Leve.** A tela liga quando tu abre a página (uns 15 MB) e desliga sozinha depois de 5 minutos. Parada, não ocupa memória.
+- **Leve.** A tela liga quando tu abre a página (uns 25 MB) e desliga sozinha depois de 5 minutos. Parada, não ocupa memória.
 - **Diz se tá protegido.** A primeira página confere sete pontos, do kit guardado à restauração testada, e mostra o que falta.
 - **Fechada.** Usuário e senha próprios, e só abre dos endereços que tu liberar.
 - **Histórico** de tudo que foi copiado, apagado, restaurado ou mudado, que dá pra baixar em planilha, e um gráfico do espaço usado.
@@ -29,13 +29,16 @@ Uma tela simples pra mandar as cópias do teu Proxmox VE pro teu próprio Google
 No terminal do Proxmox, como root:
 
 ```bash
+apt update
 apt install git
 git clone https://github.com/AlexandreAlan/proxmox-google-drive.git
 cd proxmox-google-drive
 bash instalar.sh
 ```
 
-Ele pergunta quem pode abrir a tela (o IP do teu computador, ou uma rede como `10.8.0.0/24`) e no fim mostra o endereço. O resto da rede nem consegue conectar.
+Sem assinatura do Proxmox, o `apt update` mostra erro 401 do repositório pago. Não atrapalha.
+
+O instalador pergunta quem pode abrir a tela (o IP do teu computador, ou uma rede como `10.8.0.0/24`) e no fim mostra o endereço. O resto da rede nem consegue conectar.
 
 **Primeira entrada:** usuário `admin`, senha `admin`. A tela pede uma senha tua na hora e não abre mais nada antes disso. Faz logo depois de instalar.
 
